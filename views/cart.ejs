@@ -1,0 +1,66 @@
+<div class="container">
+    <div class="cart-page">
+        <h1>Shopping Cart</h1>
+        
+        <% if (typeof cartItems !== 'undefined' && cartItems.length > 0) { %>
+            <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% cartItems.forEach(item => { %>
+                            <tr class="cart-item" data-product-id="<%= item.productId %>">
+                                <td>
+                                    <div class="cart-item-info">
+                                        <% if (item.product && item.product.image_url) { %>
+                                            <img src="<%= item.product.image_url %>" alt="<%= item.product.name %>" class="cart-item-image">
+                                        <% } %>
+                                        <span><%= item.product ? item.product.name : 'Unknown Product' %></span>
+                                    </div>
+                                </td>
+                                <td>₹<%= item.product ? item.product.price.toFixed(2) : '0.00' %></td>
+                                <td>
+                                    <input type="number" 
+                                           class="cart-quantity" 
+                                           value="<%= item.quantity %>" 
+                                           min="1" 
+                                           data-product-id="<%= item.productId %>">
+                                </td>
+                                <td class="cart-subtotal">₹<%= item.subtotal.toFixed(2) %></td>
+                                <td>
+                                    <button class="btn btn-danger btn-small remove-from-cart" 
+                                            data-product-id="<%= item.productId %>">
+                                        Remove
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3"><strong>Total</strong></td>
+                            <td colspan="2"><strong class="cart-total">₹<%= typeof total !== 'undefined' ? total.toFixed(2) : '0.00' %></strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="cart-actions">
+                <a href="/products" class="btn btn-link">Continue Shopping</a>
+                <a href="/cart/checkout" class="btn btn-primary btn-large">Proceed to Checkout</a>
+            </div>
+        <% } else { %>
+            <div class="empty-cart">
+                <p>Your cart is empty.</p>
+                <a href="/products" class="btn btn-primary">Start Shopping</a>
+            </div>
+        <% } %>
+    </div>
+</div>
+

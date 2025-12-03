@@ -1,0 +1,24 @@
+<header class="site-header">
+    <div class="container">
+        <div class="header-content">
+            <h1 class="logo">
+                <a href="/">Eveera Tiara</a>
+            </h1>
+            <div class="header-actions">
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/profile" class="btn btn-link">Profile</a>
+                    <form action="/auth/logout" method="POST" class="inline-form">
+                        <button type="submit" class="btn btn-link">Logout</button>
+                    </form>
+                <% } else { %>
+                    <a href="/auth/login" class="btn btn-link">Login</a>
+                    <a href="/auth/register" class="btn btn-primary">Register</a>
+                <% } %>
+                <a href="/cart" class="btn btn-cart">
+                    Cart <span id="cart-count" class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+

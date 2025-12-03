@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="admin-dashboard">
+    <h1>Manage Orders</h1>
+
+    <section class="dashboard-section">
+      <% if (orders && orders.length > 0) { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Total (₹)</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach(o => { %>
+              <tr data-id="<%= o.id %>">
+                <td>#<%= o.id %></td>
+                <td><%= o.profiles?.full_name || 'N/A' %></td>
+                <td><%= o.profiles?.email || 'N/A' %></td>
+                <td>₹<%= o.total_amount.toFixed(2) %></td>
+                <td>
+                  <span class="status-badge status-<%= o.status %>">
+                    <%= o.status %>
+                  </span>
+                </td>
+                <td><%= new Date(o.created_at).toLocaleString() %></td>
+                <td>
+                  <select class="order-status-select">
+                    <option value="pending" <%= o.status === 'pending' ? 'selected' : '' %>>pending</option>
+                    <option value="completed" <%= o.status === 'completed' ? 'selected' : '' %>>completed</option>
+                    <option value="cancelled" <%= o.status === 'cancelled' ? 'selected' : '' %>>cancelled</option>
+                  </select>
+                  <button class="btn btn-small btn-primary update-order-status">Update</button>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No orders found.</p>
+      <% } %>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.update-order-status').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const row = btn.closest('tr');
+        const id = row.getAttribute('data-id');
+        const select = row.querySelector('.order-status-select');
+        const status = select.value;
+
+        const res = await fetch(`/admin/orders/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          window.location.reload();
+        } else {
+          alert(data.error || 'Failed to update order status');
+        }
+      });
+    });
+  });
+</script>
+
+

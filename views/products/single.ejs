@@ -1,0 +1,94 @@
+<div class="container">
+    <div class="product-detail-page">
+        <% if (typeof product !== 'undefined' && product) { %>
+            <div class="product-detail">
+                <div class="product-image-section">
+                    <% if (product.image_url) { %>
+                        <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-detail-image">
+                    <% } else { %>
+                        <div class="product-image-placeholder large">No Image</div>
+                    <% } %>
+                </div>
+                <div class="product-detail-info">
+                    <h1 class="product-detail-name"><%= product.name %></h1>
+                    <p class="product-detail-price">₹<%= product.price.toFixed(2) %></p>
+                    <p class="product-detail-description"><%= product.description %></p>
+                    <div class="product-meta">
+                        <p><strong>Category:</strong> <%= product.category || 'Uncategorized' %></p>
+                        <p><strong>Stock:</strong> <%= product.stock || 0 %> available</p>
+                    </div>
+                    <div class="product-actions">
+                        <input type="number" id="quantity" min="1" max="<%= product.stock || 999 %>" value="1" class="quantity-input">
+                        <button class="btn btn-primary btn-large add-to-cart" data-product-id="<%= product.id %>">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <section class="reviews-section" id="reviews-section">
+                <h2>Customer Reviews</h2>
+                <div id="reviews-container" data-user-id="<%= user ? user.id : '' %>">
+                    <p class="loading-text">Loading reviews...</p>
+                </div>
+
+                <!-- Review Form (only for authenticated users) -->
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <div class="review-form-container">
+                        <h3>Write a Review</h3>
+                        <form id="review-form" class="review-form">
+                            <div class="form-group">
+                                <label for="rating">Rating</label>
+                                <select id="rating" name="rating" class="form-control" required>
+                                    <option value="">Select rating</option>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Very Good</option>
+                                    <option value="3">3 - Good</option>
+                                    <option value="2">2 - Fair</option>
+                                    <option value="1">1 - Poor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment">Comment (optional)</label>
+                                <textarea id="comment" name="comment" class="form-control" rows="4" placeholder="Share your experience with this product..." maxlength="500"></textarea>
+                                <small class="char-count"><span id="char-count">0</span>/500</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                <% } else { %>
+                    <p class="review-login-prompt">
+                        <a href="/auth/login">Login</a> to write a review
+                    </p>
+                <% } %>
+            </section>
+
+            <% if (typeof relatedProducts !== 'undefined' && relatedProducts.length > 0) { %>
+                <section class="related-products">
+                    <h2>Related Products</h2>
+                    <div class="products-grid">
+                        <% relatedProducts.forEach(relatedProduct => { %>
+                            <div class="product-card">
+                                <a href="/products/<%= relatedProduct.id %>">
+                                    <% if (relatedProduct.image_url) { %>
+                                        <img src="<%= relatedProduct.image_url %>" alt="<%= relatedProduct.name %>" class="product-image">
+                                    <% } else { %>
+                                        <div class="product-image-placeholder">No Image</div>
+                                    <% } %>
+                                    <div class="product-info">
+                                        <h3 class="product-name"><%= relatedProduct.name %></h3>
+                                        <p class="product-price">₹<%= relatedProduct.price.toFixed(2) %></p>
+                                    </div>
+                                </a>
+                            </div>
+                        <% }); %>
+                    </div>
+                </section>
+            <% } %>
+        <% } else { %>
+            <p>Product not found.</p>
+        <% } %>
+    </div>
+</div>
+

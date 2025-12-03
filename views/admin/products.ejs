@@ -1,0 +1,185 @@
+<div class="container">
+  <div class="admin-dashboard">
+    <h1>Manage Products</h1>
+
+    <section class="dashboard-section">
+      <h2>Add / Edit Perfume</h2>
+      <form id="product-form" class="admin-form">
+        <input type="hidden" id="product-id" name="id">
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" class="form-control" required placeholder="Perfume name">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" class="form-control" rows="3" placeholder="Short perfume description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price (₹)</label>
+          <input type="number" id="price" name="price" class="form-control" required step="0.01" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" class="form-control" placeholder="e.g. Perfume, Gift Set">
+        </div>
+
+        <div class="form-group">
+          <label for="image_url">Image URL</label>
+          <input type="url" id="image_url" name="image_url" class="form-control" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label for="stock">Stock</label>
+          <input type="number" id="stock" name="stock" class="form-control" min="0" value="0">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="featured" name="featured">
+            Featured perfume
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Product</button>
+        <button type="button" id="reset-form" class="btn btn-link">Reset</button>
+      </form>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>All Perfume Products</h2>
+
+      <% if (products && products.length > 0) { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price (₹)</th>
+              <th>Stock</th>
+              <th>Featured</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach(p => { %>
+              <tr data-id="<%= p.id %>">
+                <td><%= p.name %></td>
+                <td><%= p.category || 'Perfume' %></td>
+                <td>₹<%= p.price.toFixed(2) %></td>
+                <td><%= p.stock || 0 %></td>
+                <td><%= p.featured ? 'Yes' : 'No' %></td>
+                <td><%= new Date(p.created_at).toLocaleDateString() %></td>
+                <td>
+                  <button class="btn btn-small btn-primary edit-product">Edit</button>
+                  <button class="btn btn-small btn-danger delete-product">Delete</button>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No products found.</p>
+      <% } %>
+    </section>
+  </div>
+</div>
+
+<script>
+  // Simple inline admin JS for products
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('product-form');
+    const resetBtn = document.getElementById('reset-form');
+
+    const idField = document.getElementById('product-id');
+    const nameField = document.getElementById('name');
+    const descField = document.getElementById('description');
+    const priceField = document.getElementById('price');
+    const categoryField = document.getElementById('category');
+    const imageField = document.getElementById('image_url');
+    const stockField = document.getElementById('stock');
+    const featuredField = document.getElementById('featured');
+
+    function fillFormFromRow(row) {
+      const cells = row.querySelectorAll('td');
+      idField.value = row.getAttribute('data-id');
+      nameField.value = cells[0].textContent.trim();
+      categoryField.value = cells[1].textContent.trim();
+      priceField.value = cells[2].textContent.replace('₹', '').trim();
+      stockField.value = cells[3].textContent.trim();
+      featuredField.checked = cells[4].textContent.trim() === 'Yes';
+    }
+
+    function resetForm() {
+      idField.value = '';
+      form.reset();
+    }
+
+    document.querySelectorAll('.edit-product').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        fillFormFromRow(row);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.delete-product').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const row = btn.closest('tr');
+        const id = row.getAttribute('data-id');
+        if (!confirm('Delete this product?')) return;
+
+        const res = await fetch(`/admin/products/${id}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          row.remove();
+        } else {
+          alert(data.error || 'Failed to delete product');
+        }
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        name: nameField.value,
+        description: descField.value,
+        price: priceField.value,
+        category: categoryField.value,
+        image_url: imageField.value,
+        stock: stockField.value,
+        featured: featuredField.checked
+      };
+
+      const id = idField.value;
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `/admin/products/${id}` : '/admin/products';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        window.location.reload();
+      } else {
+        alert(data.error || 'Failed to save product');
+      }
+    });
+
+    resetBtn.addEventListener('click', resetForm);
+  });
+</script>
+
+

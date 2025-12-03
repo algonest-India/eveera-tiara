@@ -1,0 +1,57 @@
+<div class="container">
+    <div class="products-page">
+        <div class="products-header">
+            <h1>All Products</h1>
+            <div class="products-filters">
+                <form method="GET" action="/products" class="filter-form">
+                    <input type="text" name="search" placeholder="Search products..." 
+                           value="<%= typeof currentSearch !== 'undefined' ? currentSearch : '' %>" 
+                           class="search-input">
+                    <select name="category" class="category-select">
+                        <option value="">All Categories</option>
+                        <% if (typeof categories !== 'undefined') { %>
+                            <% categories.forEach(cat => { %>
+                                <option value="<%= cat %>" 
+                                        <%= (typeof currentCategory !== 'undefined' && currentCategory === cat) ? 'selected' : '' %>>
+                                    <%= cat %>
+                                </option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                    <select name="sort" class="sort-select">
+                        <option value="created_at" <%= (typeof currentSort !== 'undefined' && currentSort === 'created_at') ? 'selected' : '' %>>Newest</option>
+                        <option value="price" <%= (typeof currentSort !== 'undefined' && currentSort === 'price') ? 'selected' : '' %>>Price: Low to High</option>
+                        <option value="name" <%= (typeof currentSort !== 'undefined' && currentSort === 'name') ? 'selected' : '' %>>Name: A-Z</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <a href="/products/<%= product.id %>">
+                            <% if (product.image_url) { %>
+                                <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-image">
+                            <% } else { %>
+                                <div class="product-image-placeholder">No Image</div>
+                            <% } %>
+                            <div class="product-info">
+                                <h3 class="product-name"><%= product.name %></h3>
+                                <p class="product-price">₹<%= product.price.toFixed(2) %></p>
+                                <button class="btn btn-primary add-to-cart" data-product-id="<%= product.id %>">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p class="no-products">No products found.</p>
+            <% } %>
+        </div>
+    </div>
+</div>
+

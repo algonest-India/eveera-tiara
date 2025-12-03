@@ -1,0 +1,72 @@
+<div class="container">
+    <div class="admin-dashboard">
+        <h1>Admin Dashboard</h1>
+        
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.totalProducts : 0 %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.totalOrders : 0 %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.totalUsers : 0 %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <p class="stat-number">₹<%= typeof stats !== 'undefined' ? stats.totalRevenue.toFixed(2) : '0.00' %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.pendingOrders : 0 %></p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed Orders</h3>
+                <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.completedOrders : 0 %></p>
+            </div>
+        </div>
+        
+        <div class="dashboard-sections">
+            <div class="dashboard-section">
+                <h2>Recent Orders</h2>
+                <% if (typeof recentOrders !== 'undefined' && recentOrders.length > 0) { %>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% recentOrders.forEach(order => { %>
+                                <tr>
+                                    <td>#<%= order.id %></td>
+                                    <td><%= new Date(order.created_at || Date.now()).toLocaleDateString() %></td>
+                                    <td>₹<%= order.total_amount.toFixed(2) %></td>
+                                    <td>
+                                        <span class="status-badge status-<%= order.status %>">
+                                            <%= order.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p>No recent orders.</p>
+                <% } %>
+            </div>
+        </div>
+        
+        <div class="admin-actions">
+            <a href="/admin/products" class="btn btn-primary">Manage Products</a>
+            <a href="/admin/orders" class="btn btn-primary">Manage Orders</a>
+        </div>
+    </div>
+</div>
+

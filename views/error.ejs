@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="error-page">
+        <h1><%= typeof message !== 'undefined' ? message : 'Error' %></h1>
+        <% if (typeof error !== 'undefined' && error && Object.keys(error).length > 0) { %>
+            <div class="error-details">
+                <pre><%= JSON.stringify(error, null, 2) %></pre>
+            </div>
+        <% } %>
+        <a href="/" class="btn btn-primary">Go Home</a>
+    </div>
+</div>
+

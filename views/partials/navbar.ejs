@@ -1,0 +1,16 @@
+<nav class="main-nav">
+    <div class="container">
+        <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <% if (typeof user !== 'undefined' && user) { %>
+                <li><a href="/profile">Profile</a></li>
+            <% } %>
+            <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+                <li><a href="/admin/dashboard">Admin</a></li>
+            <% } %>
+        </ul>
+    </div>
+</nav>
+

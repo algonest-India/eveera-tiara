@@ -1,0 +1,55 @@
+<div class="container">
+    <div class="profile-page">
+        <h1>My Profile</h1>
+        
+        <div class="profile-content">
+            <div class="profile-info">
+                <h2>Account Information</h2>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <div class="info-item">
+                        <strong>Name:</strong> <%= user.full_name || 'N/A' %>
+                    </div>
+                    <div class="info-item">
+                        <strong>Email:</strong> <%= user.email %>
+                    </div>
+                    <div class="info-item">
+                        <strong>Role:</strong> <%= user.role || 'customer' %>
+                    </div>
+                <% } %>
+            </div>
+            
+            <div class="profile-orders">
+                <h2>My Orders</h2>
+                <% if (typeof orders !== 'undefined' && orders.length > 0) { %>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% orders.forEach(order => { %>
+                                <tr>
+                                    <td>#<%= order.id %></td>
+                                    <td><%= new Date(order.created_at).toLocaleDateString() %></td>
+                                    <td>₹<%= order.total_amount.toFixed(2) %></td>
+                                    <td>
+                                        <span class="status-badge status-<%= order.status %>">
+                                            <%= order.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p>No orders yet.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</div>
+

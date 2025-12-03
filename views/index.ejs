@@ -1,0 +1,148 @@
+<!-- Hero Banner Section -->
+<section class="hero-banner">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Essence of Elegance</h1>
+            <p class="hero-description">
+                Immerse yourself in a symphony of delightful notes that dance upon your skin. 
+                Our perfumes blend artistry and passion, capturing the essence of femininity and allure. 
+                Enchanting aromas transport you to a realm of pure indulgence.
+            </p>
+            <a href="/products" class="btn btn-primary btn-large">Order Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Premium Quality</h3>
+                <p>100% high quality products crafted with finest ingredients</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>Free shipping charge inside city delivery within 5 days</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Money Back Guarantee</h3>
+                <p>We will take return in some cases with full satisfaction</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="featured-products-section">
+    <div class="container">
+        <h2 class="section-title">Check our perfumes</h2>
+        <p class="section-subtitle">Discover our varieties of exquisite fragrances</p>
+        <div class="products-grid">
+            <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <a href="/products/<%= product.id %>" class="product-link">
+                            <% if (product.image_url) { %>
+                                <div class="product-image-wrapper">
+                                    <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-image">
+                                </div>
+                            <% } else { %>
+                                <div class="product-image-placeholder">No Image</div>
+                            <% } %>
+                            <div class="product-info">
+                                <h3 class="product-name"><%= product.name %></h3>
+                                <div class="product-price-wrapper">
+                                    <span class="product-price">₹<%= product.price.toFixed(2) %></span>
+                                    <% if (product.original_price && product.original_price > product.price) { %>
+                                        <span class="product-price-old">₹<%= product.original_price.toFixed(2) %></span>
+                                    <% } %>
+                                </div>
+                                <button class="btn btn-primary add-to-cart" data-product-id="<%= product.id %>">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p class="no-products">No featured products available at the moment.</p>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    <p>"This perfume is a sensory masterpiece! Every time I wear it, I'm enveloped in a cloud of elegance and sophistication. It's become my signature scent."</p>
+                </div>
+                <div class="testimonial-author">
+                    <strong>— Joshima Lin</strong>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    <p>"Some women wear perfume to feel good about them, others like to gain the compliments from their loved ones."</p>
+                </div>
+                <div class="testimonial-author">
+                    <strong>— Emma Turner</strong>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    <p>"As the power of smell can trigger sense receptors, which then send messages to the part of your brain that controls your mood."</p>
+                </div>
+                <div class="testimonial-author">
+                    <strong>— Emma Turner</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQs Section -->
+<section class="faqs-section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faqs-container">
+            <div class="faq-item">
+                <h3 class="faq-question">Are your Perfumes Branded?</h3>
+                <p class="faq-answer">Yes, our each and every product are branded with authentic certification and quality assurance.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">How long does the fragrance last?</h3>
+                <p class="faq-answer">Our perfumes are designed to last throughout the day. The longevity depends on the fragrance type, typically ranging from 6-12 hours with proper application.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Can I replace the product?</h3>
+                <p class="faq-answer">Yes, you can replace your product within 30 days of purchase in case of any manufacturing defects or accidental damage.</p>
+            </div>
+            <div class="faq-item">
+                <h3 class="faq-question">Do you offer international shipping?</h3>
+                <p class="faq-answer">Currently, we offer shipping within India. International shipping options will be available soon.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter-content">
+            <h2>Subscribe Us</h2>
+            <p>Subscribe to our newsletter for discounts and updates.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
